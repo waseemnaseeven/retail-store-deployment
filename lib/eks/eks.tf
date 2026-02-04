@@ -166,15 +166,17 @@ resource "time_sleep" "addons" {
   ]
 }
 
+// Attend que le cluster soit crée 
 resource "null_resource" "cluster_blocker" {
   depends_on = [
     module.eks_cluster
   ]
 }
 
+// Attend les addons + ADOT
 resource "null_resource" "addons_blocker" {
   depends_on = [
-    time_sleep.addons,
+    time_sleep.addons, // attends 30 secs
     aws_eks_addon.adot
   ]
 }
